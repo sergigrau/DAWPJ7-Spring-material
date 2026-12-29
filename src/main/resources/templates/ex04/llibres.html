@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 4 · Llibres')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Llibres</h1>
+<form method="get" th:action="@{/ex04/llibres}">
+    <label>Títol <input name="titol" th:value="${titol}"></label>
+    <button>Cerca</button>
+</form>
+<table>
+    <tr><th>Títol</th><th>Autor</th><th>Any</th><th>Exemplars</th></tr>
+    <tr th:each="llibre : ${pagina.content}">
+        <td th:text="${llibre.titol}"></td>
+        <td th:text="${llibre.autor.nom}"></td>
+        <td th:text="${llibre.anyPublicacio}"></td>
+        <td th:text="${llibre.exemplars}"></td>
+    </tr>
+</table>
+<p>
+    <a th:if="${pagina.hasPrevious()}" th:href="@{/ex04/llibres(titol=${titol},pagina=${pagina.number - 1})}">Anterior</a>
+    <span th:text="|${pagina.totalElements} llibres, pàgina ${pagina.number + 1}|"></span>
+    <a th:if="${pagina.hasNext()}" th:href="@{/ex04/llibres(titol=${titol},pagina=${pagina.number + 1})}">Següent</a>
+</p>
+</body>
+</html>

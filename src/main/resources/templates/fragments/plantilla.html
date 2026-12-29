@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cap(titol)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titol}">Exercicis de Spring</title>
+    <link rel="stylesheet" th:href="@{/css/estils.css}">
+</head>
+<body>
+<nav th:fragment="menu"><a th:href="@{/}">← Tots els exercicis</a></nav>
+</body>
+</html>

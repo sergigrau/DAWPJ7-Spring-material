@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 7 · Administració')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Usuaris</h1>
+<table>
+    <tr><th>Nom</th><th>Rol</th></tr>
+    <tr th:each="usuari : ${usuaris}">
+        <td th:text="${usuari.nom}"></td>
+        <td th:text="${usuari.rol}"></td>
+    </tr>
+</table>
+</body>
+</html>

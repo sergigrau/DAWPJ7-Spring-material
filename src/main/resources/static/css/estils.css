@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+nav { border-bottom: 1px solid #ccc; padding-bottom: .5rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border-bottom: 1px solid #ddd; padding: .4rem; text-align: left; }
+form { margin: 1rem 0; }
+label { display: block; margin: .5rem 0; }
+.error { color: #b00020; }
+.ok { color: #146c2e; }
+.fosc { background: #1b1b1f; color: #eee; }
+.fosc a { color: #9ecbff; }

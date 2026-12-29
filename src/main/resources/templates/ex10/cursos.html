@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 10 · Cursos')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Cursos</h1>
+<table>
+    <tr><th>Curs</th><th>Alumnes</th></tr>
+    <tr th:each="curs : ${cursos}">
+        <td><a th:href="@{/ex10/cursos/{id}(id=${curs.id})}" th:text="${curs.nom}"></a></td>
+        <td th:text="${curs.alumnes.size()}"></td>
+    </tr>
+</table>
+<h2>Curs nou</h2>
+<form method="post" th:action="@{/ex10/cursos}" th:object="${cursForm}" novalidate>
+    <label>Nom <input th:field="*{nom}"></label>
+    <span class="error" th:errors="*{nom}"></span>
+    <p><button>Crea</button></p>
+</form>
+</body>
+</html>

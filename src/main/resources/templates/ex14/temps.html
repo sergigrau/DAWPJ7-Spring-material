@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 14 · El temps')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>El temps</h1>
+<ul>
+    <li th:each="c : ${ciutats}"><a th:href="@{/ex14/temps(ciutat=${c.name()})}" th:text="${c.nom}"></a></li>
+</ul>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<p th:if="${temps}" th:text="|${temps.ciutat}: ${temps.temperatura} °C, vent de ${temps.vent} km/h|"></p>
+<p>Dades d'<a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 13 · Fitxers')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Fitxers</h1>
+<p class="ok" th:if="${missatge}" th:text="${missatge}"></p>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<!-- Sense enctype, el navegador només enviaria el nom del fitxer -->
+<form method="post" th:action="@{/ex13/fitxers}" enctype="multipart/form-data">
+    <label>PDF, PNG o JPEG, fins a 2 MB <input type="file" name="fitxer" accept=".pdf,.png,.jpg,.jpeg" required></label>
+    <button>Puja</button>
+</form>
+<table>
+    <tr><th>Nom</th><th>Tipus</th><th>Mida</th><th></th></tr>
+    <tr th:each="f : ${fitxers}">
+        <td><a th:href="@{/ex13/fitxers/{id}(id=${f.id})}" th:text="${f.nom}"></a></td>
+        <td th:text="${f.tipus}"></td>
+        <td th:text="|${f.mida} bytes|"></td>
+        <td>
+            <form method="post" th:action="@{/ex13/fitxers/{id}/esborrar(id=${f.id})}"><button>Esborra</button></form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

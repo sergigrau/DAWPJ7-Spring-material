@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 7 · Zona privada')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Benvingut, <span th:text="${nom}"></span></h1>
+<ul>
+    <li><a th:href="@{/ex08/notes}">Les meves notes (exercici 8)</a></li>
+    <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/ex07/admin}">Administració</a></li>
+</ul>
+<form method="post" th:action="@{/logout}"><button>Surt</button></form>
+</body>
+</html>

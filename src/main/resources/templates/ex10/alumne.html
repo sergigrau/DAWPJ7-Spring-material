@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 10 · Alumne')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Modificar alumne</h1>
+<form method="post" th:action="@{/ex10/cursos/{c}/alumnes/{a}(c=${id},a=${alumneId})}" th:object="${matriculaForm}" novalidate>
+    <label>Nom <input th:field="*{nom}"></label>
+    <span class="error" th:errors="*{nom}"></span>
+    <label>Nota <input type="number" th:field="*{nota}"></label>
+    <span class="error" th:errors="*{nota}"></span>
+    <p><button>Desa</button> <a th:href="@{/ex10/cursos/{id}(id=${id})}">Torna al curs</a></p>
+</form>
+</body>
+</html>

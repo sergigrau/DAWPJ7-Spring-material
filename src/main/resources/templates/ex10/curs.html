@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 10 · Curs')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<p><a th:href="@{/ex10/cursos}">Tots els cursos</a></p>
+<h1 th:text="${curs.nom}"></h1>
+<table>
+    <tr><th>Alumne</th><th>Nota</th><th></th></tr>
+    <tr th:each="alumne : ${curs.alumnes}">
+        <td><a th:href="@{/ex10/cursos/{c}/alumnes/{a}(c=${curs.id},a=${alumne.id})}" th:text="${alumne.nom}"></a></td>
+        <td th:text="${alumne.nota}"></td>
+        <td>
+            <form method="post" th:action="@{/ex10/cursos/{c}/alumnes/{a}/esborrar(c=${curs.id},a=${alumne.id})}">
+                <button>Esborra</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<h2>Alumne nou</h2>
+<form method="post" th:action="@{/ex10/cursos/{id}/alumnes(id=${curs.id})}" th:object="${matriculaForm}" novalidate>
+    <label>Nom <input id="nomAlumne" name="nom" th:value="*{nom}"></label>
+    <span class="error" th:errors="*{nom}"></span>
+    <label>Nota <input type="number" th:field="*{nota}"></label>
+    <span class="error" th:errors="*{nota}"></span>
+    <p><button>Matricula</button></p>
+</form>
+<h2>Canviar el nom del curs</h2>
+<form method="post" th:action="@{/ex10/cursos/{id}(id=${curs.id})}" th:object="${cursForm}" novalidate>
+    <label>Nom <input id="nomCurs" name="nom" th:value="*{nom}"></label>
+    <span class="error" th:errors="*{nom}"></span>
+    <p><button>Desa</button></p>
+</form>
+<form method="post" th:action="@{/ex10/cursos/{id}/esborrar(id=${curs.id})}"
+      onsubmit="return confirm('Vols esborrar el curs i tots els seus alumnes?')">
+    <button>Esborra el curs i els seus alumnes</button>
+</form>
+</body>
+</html>

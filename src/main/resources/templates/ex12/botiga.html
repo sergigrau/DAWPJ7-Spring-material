@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 12 · Botiga')}"></head>
+<body th:classappend="${fosc} ? 'fosc'">
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Botiga</h1>
+<form method="post" th:action="@{/ex12/botiga/tema}">
+    <button name="fosc" th:value="${!fosc}" th:text="${fosc} ? 'Tema clar' : 'Tema fosc'"></button>
+</form>
+<table>
+    <tr th:each="p : ${productes}">
+        <td th:text="${p.nom}"></td>
+        <td th:text="|${p.preu} €|"></td>
+        <td>
+            <form method="post" th:action="@{/ex12/botiga/afegir}">
+                <button name="producte" th:value="${p.name()}">Afegeix</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<h2>Carretó</h2>
+<p th:if="${linies.isEmpty()}">El carretó és buit.</p>
+<div th:unless="${linies.isEmpty()}">
+    <table>
+        <tr th:each="linia : ${linies}">
+            <td th:text="|${linia.unitats} × ${linia.producte.nom}|"></td>
+            <td th:text="|${linia.importTotal} €|"></td>
+        </tr>
+        <tr><th>Subtotal</th><td th:text="|${subtotal} €|"></td></tr>
+        <tr><th>Total (10 % de descompte a partir de 50 €)</th><td th:text="|${total} €|"></td></tr>
+    </table>
+    <form method="post" th:action="@{/ex12/botiga/buidar}"><button>Buida el carretó</button></form>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 2 · Alumnes')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Alumnes</h1>
+<p class="ok" th:if="${missatge}" th:text="${missatge}"></p>
+<!-- novalidate desactiva la validació del navegador per veure la del servidor -->
+<form method="post" th:action="@{/ex02/alumnes}" th:object="${alumneForm}" novalidate>
+    <label>Nom <input th:field="*{nom}"></label>
+    <span class="error" th:errors="*{nom}"></span>
+    <label>Correu <input type="email" th:field="*{correu}"></label>
+    <span class="error" th:errors="*{correu}"></span>
+    <label>Nota <input type="number" th:field="*{nota}"></label>
+    <span class="error" th:errors="*{nota}"></span>
+    <p><button>Afegeix</button></p>
+</form>
+<table>
+    <tr><th>Nom</th><th>Correu</th><th>Nota</th></tr>
+    <tr th:each="alumne : ${alumnes}">
+        <td th:text="${alumne.nom}"></td>
+        <td th:text="${alumne.correu}"></td>
+        <td th:text="${alumne.nota}"></td>
+    </tr>
+</table>
+</body>
+</html>

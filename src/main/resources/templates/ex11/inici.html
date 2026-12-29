@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 11 · Google')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Login amb Google</h1>
+<p class="error" th:if="${param.error}">No s'ha pogut iniciar la sessió, o el compte no és d'un domini autoritzat.</p>
+<div th:if="${configurat}">
+    <p th:unless="${#strings.isEmpty(domini)}">Només s'accepten comptes de <strong th:text="${domini}"></strong>.</p>
+    <p><a th:href="@{/oauth2/authorization/google}">Entra amb Google</a></p>
+</div>
+<p th:unless="${configurat}">Falten les credencials de Google. Segueix els passos de l'exercici 11
+    a <code>docs/3-security.md</code>.</p>
+</body>
+</html>

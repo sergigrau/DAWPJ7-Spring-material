@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 8 · Notes')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1 th:text="${titol}"></h1>
+<p sec:authorize="hasRole('ADMIN')"><a th:href="@{/ex08/notes/totes}">Veure totes les notes</a></p>
+<form method="post" th:action="@{/ex08/notes}">
+    <label>Nota <input name="text" required></label>
+    <button>Desa</button>
+</form>
+<table>
+    <tr th:each="nota : ${notes}">
+        <td th:text="${nota.propietari}"></td>
+        <td th:text="${nota.text}"></td>
+        <td>
+            <form method="post" th:action="@{/ex08/notes/{id}/esborrar(id=${nota.id})}"><button>Esborra</button></form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

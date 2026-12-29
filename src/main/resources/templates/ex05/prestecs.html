@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 5 · Préstecs')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Préstecs</h1>
+<p class="ok" th:if="${missatge}" th:text="${missatge}"></p>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<form method="post" th:action="@{/ex05/prestecs}">
+    <label>Llibre
+        <select name="llibreId">
+            <option th:each="llibre : ${llibres}" th:value="${llibre.id}"
+                    th:text="|${llibre.titol} (${llibre.exemplars} disponibles)|"></option>
+        </select>
+    </label>
+    <label>Soci <input name="soci" required></label>
+    <button>Presta</button>
+</form>
+<table>
+    <tr><th>Llibre</th><th>Soci</th><th>Data</th></tr>
+    <tr th:each="prestec : ${prestecs}">
+        <td th:text="${prestec.llibre.titol}"></td>
+        <td th:text="${prestec.soci}"></td>
+        <td th:text="${prestec.data}"></td>
+    </tr>
+</table>
+</body>
+</html>

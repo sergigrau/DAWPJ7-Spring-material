@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 11 · Perfil')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Hola, <span th:text="${nom}"></span></h1>
+<p>Has entrat amb Google com a <span th:text="${correu}"></span>.</p>
+<form method="post" th:action="@{/logout}"><button>Surt</button></form>
+</body>
+</html>

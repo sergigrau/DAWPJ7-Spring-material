@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 1 · Hola')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Hola, <span th:text="${nom}">món</span>!</h1>
+<form method="get" th:action="@{/ex01/hola}">
+    <label>Nom <input name="nom" required></label>
+    <button>Saluda</button>
+</form>
+</body>
+</html>

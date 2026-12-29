@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 7 · Inicia la sessió')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Inicia la sessió</h1>
+<p class="error" th:if="${param.error}">Usuari o contrasenya incorrectes.</p>
+<!-- th:action afegeix el token CSRF automàticament -->
+<form method="post" th:action="@{/ex07/login}">
+    <label>Usuari <input name="username" autocomplete="username" required></label>
+    <label>Contrasenya <input type="password" name="password" autocomplete="current-password" required></label>
+    <button>Entra</button>
+</form>
+<p>Usuaris de prova: anna, joan i admin. La contrasenya és el valor de DEMO_PASSWORD al fitxer .env.</p>
+</body>
+</html>

@@ -2,34 +2,38 @@
 <html lang="ca">
 <head>
     <meta charset="UTF-8">
-    <title>DAW2</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exercicis de Spring</title>
+    <link rel="stylesheet" href="/css/estils.css">
 </head>
 <body>
-
-<div class="container">
-
-    <img src="spring-logo.svg" alt="Spring" style="width: 25%">
-
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">DAW2 Spring</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                    <a class="nav-link active" aria-current="page" href="/">Home</a>
-                    <a class="nav-link" href="/afegirAlumne.html">Afegir alumne</a>
-                    <a class="nav-link" href="/esborrarAlumne.html">Esborrar alumne</a>
-                    <a class="nav-link" href="/modificarAlumne.html">Modificar alumne</a>
-                    <a class="nav-link" href="/llistarAlumnes">llistar alumnes</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-</div>
-
+<h1>Exercicis de Spring</h1>
+<h2>Bloc 1. Spring MVC</h2>
+<ol>
+    <li><a href="/ex01/hola?nom=Anna">Controladors i vistes</a> · <a href="/ex01/taula/7">taula del 7</a></li>
+    <li><a href="/ex02/alumnes">Formularis i validació</a></li>
+    <li><a href="/api/ex03/tasques">API REST</a></li>
+    <li value="12"><a href="/ex12/botiga">Sessions i galetes</a></li>
+    <li value="13"><a href="/ex13/fitxers">Pujar i descarregar fitxers</a></li>
+    <li value="14"><a href="/ex14/temps">Consumir una API externa</a></li>
+</ol>
+<h2>Bloc 2. Spring Data</h2>
+<ol start="4">
+    <li><a href="/ex04/llibres">JPA amb MySQL</a> · <a href="/api/ex04/estadistiques">estadístiques</a></li>
+    <li><a href="/ex05/prestecs">Relacions i transaccions</a></li>
+    <li><a href="/api/ex06/ressenyes">Documents amb MongoDB</a> · <a href="/api/ex06/ressenyes/mitjanes">mitjanes</a></li>
+    <li value="10"><a href="/ex10/cursos">CRUD i relació @OneToMany</a></li>
+</ol>
+<h2>Bloc 3. Spring Security</h2>
+<ol start="7">
+    <li><a href="/ex07/privat">Login i rols</a> · <a href="/ex07/admin">només administradors</a></li>
+    <li><a href="/ex08/notes">Seguretat als mètodes</a></li>
+    <li>API amb JWT: fes servir <code>peticions.http</code></li>
+    <li value="11"><a href="/ex11">Login amb Google</a></li>
+</ol>
+<h2>Bloc 4. Tests</h2>
+<ol start="15">
+    <li>Quatre nivells de tests: <code>docs/4-tests.md</code></li>
+</ol>
 </body>
 </html>

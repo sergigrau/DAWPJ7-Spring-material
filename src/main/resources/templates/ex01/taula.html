@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ca" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/plantilla :: cap('Ex. 1 · Taula')}"></head>
+<body>
+<nav th:replace="~{fragments/plantilla :: menu}"></nav>
+<h1>Taula del <span th:text="${numero}">7</span></h1>
+<table>
+    <tr th:each="fila : ${files}">
+        <td th:text="|${fila.a} × ${fila.b}|">7 × 1</td>
+        <td th:text="${fila.resultat}">7</td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,45 @@
+### Client HTTP d'IntelliJ IDEA (Ultimate). També es poden fer amb curl o Postman.
+@base = http://localhost:8080
+
+### Ex. 3: crear una tasca
+POST {{base}}/api/ex03/tasques
+Content-Type: application/json
+
+{"titol": "Estudiar Spring", "feta": false}
+
+### Ex. 3: llistar
+GET {{base}}/api/ex03/tasques
+
+### Ex. 3: modificar
+PUT {{base}}/api/ex03/tasques/1
+Content-Type: application/json
+
+{"titol": "Estudiar Spring", "feta": true}
+
+### Ex. 3: esborrar
+DELETE {{base}}/api/ex03/tasques/1
+
+### Ex. 6: crear una ressenya
+POST {{base}}/api/ex06/ressenyes
+Content-Type: application/json
+
+{"llibre": "Mirall trencat", "puntuacio": 5, "comentari": "Molt bona", "etiquetes": ["barcelona"]}
+
+### Ex. 6: filtrar per puntuació
+GET {{base}}/api/ex06/ressenyes?minim=4
+
+### Ex. 9: demanar un token (posa-hi el valor de DEMO_PASSWORD del fitxer .env)
+POST {{base}}/api/ex09/token
+Content-Type: application/json
+
+{"usuari": "admin", "contrasenya": "CANVIA-HO"}
+
+> {% client.global.set("token", response.body.token); %}
+
+### Ex. 9: perfil
+GET {{base}}/api/ex09/perfil
+Authorization: Bearer {{token}}
+
+### Ex. 9: només administradors
+GET {{base}}/api/ex09/admin
+Authorization: Bearer {{token}}
